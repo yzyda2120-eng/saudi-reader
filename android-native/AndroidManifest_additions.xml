@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    إضافات AndroidManifest.xml للقارئ السعودي
+    
+    انسخ هذه الأجزاء إلى ملف android/app/src/main/AndroidManifest.xml
+-->
+
+<!-- ============================================
+     1. الأذونات المطلوبة (أضفها في <manifest>)
+     ============================================ -->
+
+<uses-permission android:name="android.permission.BIND_ACCESSIBILITY_SERVICE" />
+<uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+<uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+<uses-permission android:name="android.permission.RECORD_AUDIO" />
+<uses-permission android:name="android.permission.CAPTURE_AUDIO_OUTPUT" />
+
+<!-- ============================================
+     2. تسجيل الخدمة (أضفها في <application>)
+     ============================================ -->
+
+<service
+    android:name=".accessibility.MyReaderService"
+    android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
+    android:exported="true"
+    android:label="@string/app_name">
+    <intent-filter>
+        <action android:name="android.accessibilityservice.AccessibilityService" />
+    </intent-filter>
+    <meta-data
+        android:name="android.accessibilityservice"
+        android:resource="@xml/reader_config" />
+</service>
+
+<!--
+    شرح الخصائص:
+    
+    ✅ android:name=".accessibility.MyReaderService"
+       - اسم الخدمة (يجب أن يطابق اسم الكلاس)
+    
+    ✅ android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
+       - الإذن المطلوب لتسجيل الخدمة
+    
+    ✅ android:exported="true"
+       - السماح لنظام أندرويد بالوصول إلى الخدمة
+    
+    ✅ <intent-filter>
+       - تسجيل الخدمة كـ Accessibility Service
+    
+    ✅ <meta-data>
+       - ربط ملف الإعدادات XML
+-->
+
+<!-- ============================================
+     3. السلاسل النصية (أضفها في res/values/strings.xml)
+     ============================================ -->
+
+<string name="app_name">القارئ السعودي</string>
+<string name="accessibility_service_description">قارئ شاشة متقدم للألعاب بتقنية درامية</string>
+<string name="enable_reader">تفعيل القارئ السعودي</string>
+<string name="reader_enabled">تم تفعيل القارئ السعودي بنجاح</string>
+<string name="reader_disabled">تم تعطيل القارئ السعودي</string>
+<string name="go_to_settings">انتقل إلى الإعدادات</string>

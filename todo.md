@@ -86,3 +86,17 @@
 - الاهتمام بتجربة المستخدم
 - التركيز على الوصول والشمول
 - ميزة وصف الأحداث المباشرة الدرامية هي الميزة الأساسية التي تميز هذا التطبيق
+
+
+## 🔥 تحديث فوري - إصلاح مشكلة عدم ظهور الخدمة
+
+### المشكلة: التطبيق لا يظهر في قائمة Accessibility Services
+- [x] إنشاء ملف res/xml/reader_config.xml مع canRetrieveWindowContent="true"
+- [x] تسجيل الخدمة باسم .MyReaderService في AndroidManifest.xml
+- [x] إضافة intent-filter لـ android.accessibilityservice.AccessibilityService
+- [x] إضافة تصريح BIND_ACCESSIBILITY_SERVICE
+- [x] إنشاء زر "تفعيل القارئ السعودي" في الشاشة الرئيسية
+- [x] ربط الزر بفتح صفحة Accessibility Settings مباشرة
+- [x] ربط محرك OCR بالخدمة بشكل كامل
+- [x] تحديث واجهة المستخدم بهوية سعودية احترافية
+- [x] تطبيق اللغة العربية على جميع الشاشات

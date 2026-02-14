@@ -1,161 +1,240 @@
-import { ScrollView, Text, View, TouchableOpacity, Pressable } from "react-native";
+import { ScrollView, Text, View, Pressable, Alert } from "react-native";
 import { ScreenContainer } from "@/components/screen-container";
-import { useScreenReader } from "@/hooks/use-screen-reader";
 import { useColors } from "@/hooks/use-colors";
-import { useState, useEffect } from "react";
+import * as Linking from "expo-linking";
 import * as Haptics from "expo-haptics";
+import { useEffect, useState } from "react";
 
 /**
- * الشاشة الرئيسية - قارئ الشاشة للألعاب
+ * الشاشة الرئيسية - القارئ السعودي
+ * Main Screen - Saudi Screen Reader
  */
 export default function HomeScreen() {
-  const { state, toggle, getStatistics } = useScreenReader();
   const colors = useColors();
-  const [stats, setStats] = useState(getStatistics());
+  const [isServiceEnabled, setIsServiceEnabled] = useState(false);
 
   useEffect(() => {
-    if (state.isRunning) {
-      const interval = setInterval(() => {
-        setStats(getStatistics());
-      }, 1000);
-      return () => clearInterval(interval);
-    }
-  }, [state.isRunning, getStatistics]);
+    // التحقق من حالة الخدمة عند فتح التطبيق
+    checkServiceStatus();
+  }, []);
 
-  const handleToggle = async () => {
+  const checkServiceStatus = async () => {
+    // سيتم تحديثه لاحقاً مع الربط الفعلي للخدمة
+    setIsServiceEnabled(false);
+  };
+
+  const handleEnableReader = async () => {
     await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
-    toggle();
+
+    try {
+      // فتح صفحة إعدادات الوصول مباشرة
+      const url = "android-app://com.android.settings/accessibility";
+      await Linking.openURL(url);
+    } catch (error) {
+      // إذا فشل الرابط المباشر، حاول الطريقة البديلة
+      try {
+        await Linking.openURL("android-app://com.android.settings");
+      } catch (e) {
+        Alert.alert(
+          "خطأ",
+          "لم نتمكن من فتح الإعدادات. يرجى الانتقال يدوياً إلى:\nالإعدادات → إمكانية الوصول → القارئ السعودي"
+        );
+      }
+    }
+  };
+
+  const handleOpenSettings = async () => {
+    await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+    // سيتم التنقل إلى شاشة الإعدادات
   };
 
   return (
     <ScreenContainer className="p-6">
-      <ScrollView contentContainerStyle={{ flexGrow: 1 }} showsVerticalScrollIndicator={false}>
-        <View className="flex-1 gap-8">
-          {/* رأس التطبيق */}
-          <View className="items-center gap-3">
-            <Text className="text-4xl font-bold text-foreground">
-              🎮 قارئ الشاشة
+      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ flexGrow: 1 }}>
+        <View className="gap-8">
+          {/* رأس الصفحة - الشعار والعنوان */}
+          <View className="items-center gap-4 py-6">
+            <Text className="text-6xl">📖</Text>
+            <Text className="text-4xl font-bold text-foreground text-center">
+              القارئ السعودي
             </Text>
-            <Text className="text-base text-muted text-center">
-              Screen Reader for Games
-            </Text>
-            <Text className="text-sm text-muted text-center">
-              اختبر الألعاب بطريقة جديدة
+            <Text className="text-lg text-muted text-center">
+              قارئ شاشة ذكي للألعاب
             </Text>
           </View>
 
           {/* حالة الخدمة */}
-          <View className="bg-surface rounded-2xl p-6 gap-4 border border-border">
-            <View className="flex-row items-center justify-between">
-              <Text className="text-lg font-semibold text-foreground">
+          <View
+            className="rounded-2xl p-6 border-2"
+            style={{
+              backgroundColor: colors.surface,
+              borderColor: isServiceEnabled ? colors.success : colors.warning,
+            }}
+          >
+            <View className="flex-row items-center gap-3 mb-3">
+              <Text className="text-2xl">
+                {isServiceEnabled ? "✅" : "⚠️"}
+              </Text>
+              <Text className="flex-1 text-lg font-bold text-foreground">
                 حالة الخدمة
               </Text>
-              <View
-                className={`w-3 h-3 rounded-full ${
-                  state.isRunning ? "bg-success" : "bg-muted"
-                }`}
-              />
             </View>
-            <Text className="text-base text-muted">
-              {state.isRunning ? "✅ مفعلة" : "⏸️ معطلة"}
+            <Text
+              className="text-base"
+              style={{
+                color: isServiceEnabled ? colors.success : colors.warning,
+              }}
+            >
+              {isServiceEnabled
+                ? "الخدمة مفعلة وجاهزة للعمل"
+                : "الخدمة غير مفعلة - اضغط الزر أدناه للتفعيل"}
             </Text>
           </View>
 
-          {/* زر التشغيل/الإيقاف الرئيسي */}
+          {/* الزر الرئيسي - تفعيل القارئ */}
           <Pressable
-            onPress={handleToggle}
+            onPress={handleEnableReader}
             style={({ pressed }) => [
               {
-                backgroundColor: state.isRunning ? colors.error : colors.primary,
-                transform: [{ scale: pressed ? 0.97 : 1 }],
+                backgroundColor: colors.primary,
+                paddingVertical: 18,
+                paddingHorizontal: 24,
+                borderRadius: 14,
+                opacity: pressed ? 0.85 : 1,
+                transform: [{ scale: pressed ? 0.98 : 1 }],
               },
             ]}
-            className="rounded-full py-6 items-center justify-center shadow-lg"
           >
-            <Text className="text-2xl font-bold text-background">
-              {state.isRunning ? "⏹️ إيقاف" : "▶️ تشغيل"}
-            </Text>
-            <Text className="text-sm text-background mt-2 opacity-90">
-              {state.isRunning ? "اضغط لإيقاف القراءة" : "اضغط لبدء القراءة"}
+            <View className="items-center gap-2">
+              <Text className="text-2xl">🚀</Text>
+              <Text className="text-center font-bold text-background text-lg">
+                تفعيل القارئ السعودي
+              </Text>
+              <Text className="text-center text-sm text-background opacity-90">
+                انقر هنا لفتح إعدادات الوصول
+              </Text>
+            </View>
+          </Pressable>
+
+          {/* معلومات مهمة */}
+          <View className="bg-surface rounded-2xl p-6 border border-border gap-4">
+            <Text className="text-lg font-bold text-foreground">📋 خطوات التفعيل:</Text>
+
+            <View className="gap-3">
+              <View className="flex-row gap-3">
+                <View
+                  className="w-8 h-8 rounded-full items-center justify-center"
+                  style={{ backgroundColor: colors.primary }}
+                >
+                  <Text className="text-white font-bold">1</Text>
+                </View>
+                <Text className="flex-1 text-foreground pt-1">
+                  اضغط على زر "تفعيل القارئ السعودي"
+                </Text>
+              </View>
+
+              <View className="flex-row gap-3">
+                <View
+                  className="w-8 h-8 rounded-full items-center justify-center"
+                  style={{ backgroundColor: colors.primary }}
+                >
+                  <Text className="text-white font-bold">2</Text>
+                </View>
+                <Text className="flex-1 text-foreground pt-1">
+                  ابحث عن "القارئ السعودي" في قائمة الخدمات
+                </Text>
+              </View>
+
+              <View className="flex-row gap-3">
+                <View
+                  className="w-8 h-8 rounded-full items-center justify-center"
+                  style={{ backgroundColor: colors.primary }}
+                >
+                  <Text className="text-white font-bold">3</Text>
+                </View>
+                <Text className="flex-1 text-foreground pt-1">
+                  اضغط على المفتاح لتفعيل الخدمة
+                </Text>
+              </View>
+
+              <View className="flex-row gap-3">
+                <View
+                  className="w-8 h-8 rounded-full items-center justify-center"
+                  style={{ backgroundColor: colors.primary }}
+                >
+                  <Text className="text-white font-bold">4</Text>
+                </View>
+                <Text className="flex-1 text-foreground pt-1">
+                  عد إلى التطبيق واستمتع بقراءة الشاشة!
+                </Text>
+              </View>
+            </View>
+          </View>
+
+          {/* المميزات */}
+          <View className="bg-surface rounded-2xl p-6 border border-border gap-4">
+            <Text className="text-lg font-bold text-foreground">✨ المميزات:</Text>
+
+            <View className="gap-2">
+              <View className="flex-row gap-3">
+                <Text className="text-xl">🎮</Text>
+                <Text className="flex-1 text-foreground">
+                  قراءة نصوص الألعاب تلقائياً
+                </Text>
+              </View>
+
+              <View className="flex-row gap-3">
+                <Text className="text-xl">🎬</Text>
+                <Text className="flex-1 text-foreground">
+                  أوصاف درامية مثيرة للأحداث
+                </Text>
+              </View>
+
+              <View className="flex-row gap-3">
+                <Text className="text-xl">🌍</Text>
+                <Text className="flex-1 text-foreground">
+                  دعم اللغة العربية والإنجليزية
+                </Text>
+              </View>
+
+              <View className="flex-row gap-3">
+                <Text className="text-xl">⚡</Text>
+                <Text className="flex-1 text-foreground">
+                  استجابة فورية (Low Latency)
+                </Text>
+              </View>
+
+              <View className="flex-row gap-3">
+                <Text className="text-xl">🔧</Text>
+                <Text className="flex-1 text-foreground">
+                  إعدادات قابلة للتخصيص
+                </Text>
+              </View>
+            </View>
+          </View>
+
+          {/* زر الإعدادات */}
+          <Pressable
+            onPress={handleOpenSettings}
+            style={({ pressed }) => [
+              {
+                backgroundColor: colors.border,
+                paddingVertical: 14,
+                borderRadius: 10,
+                opacity: pressed ? 0.8 : 1,
+              },
+            ]}
+          >
+            <Text className="text-center font-semibold text-foreground">
+              ⚙️ الإعدادات
             </Text>
           </Pressable>
 
-          {/* النص المستخرج الحالي */}
-          {state.currentText && (
-            <View className="bg-surface rounded-2xl p-6 gap-3 border border-primary/50">
-              <Text className="text-sm font-semibold text-muted">
-                النص المستخرج:
-              </Text>
-              <Text className="text-base text-foreground leading-relaxed">
-                {state.currentText}
-              </Text>
-            </View>
-          )}
-
-          {/* الوصف الدرامي */}
-          {state.dramaticText && (
-            <View className="bg-primary/10 rounded-2xl p-6 gap-3 border border-primary">
-              <Text className="text-sm font-semibold text-primary">
-                🎬 الوصف الدرامي:
-              </Text>
-              <Text className="text-base text-foreground leading-relaxed italic">
-                "{state.dramaticText}"
-              </Text>
-            </View>
-          )}
-
-          {/* الإحصائيات */}
-          {state.isRunning && (
-            <View className="bg-surface rounded-2xl p-6 gap-4 border border-border">
-              <Text className="text-lg font-semibold text-foreground mb-2">
-                📊 الإحصائيات
-              </Text>
-              
-              <View className="flex-row justify-between items-center py-3 border-b border-border">
-                <Text className="text-muted">عدد الالتقاطات:</Text>
-                <Text className="text-foreground font-semibold">
-                  {stats.captureCount}
-                </Text>
-              </View>
-
-              <View className="flex-row justify-between items-center py-3 border-b border-border">
-                <Text className="text-muted">الوقت المنقضي:</Text>
-                <Text className="text-foreground font-semibold">
-                  {stats.elapsedTime}s
-                </Text>
-              </View>
-
-              <View className="flex-row justify-between items-center py-3">
-                <Text className="text-muted">الالتقاطات/الثانية:</Text>
-                <Text className="text-foreground font-semibold">
-                  {stats.capturesPerSecond}
-                </Text>
-              </View>
-            </View>
-          )}
-
-          {/* رسالة الخطأ */}
-          {state.errorMessage && (
-            <View className="bg-error/10 rounded-2xl p-6 gap-2 border border-error">
-              <Text className="text-sm font-semibold text-error">
-                ⚠️ خطأ:
-              </Text>
-              <Text className="text-sm text-error">
-                {state.errorMessage}
-              </Text>
-            </View>
-          )}
-
-          {/* معلومات مفيدة */}
-          <View className="bg-surface rounded-2xl p-6 gap-3 border border-border">
-            <Text className="text-sm font-semibold text-muted mb-2">
-              💡 نصائح:
-            </Text>
-            <Text className="text-sm text-muted leading-relaxed">
-              • اضغط على الزر الأزرق لبدء قراءة الشاشة{"\n"}
-              • سيتم التقاط محتوى الشاشة تلقائياً{"\n"}
-              • النصوص ستُقرأ بصوت عالٍ وواضح{"\n"}
-              • استخدم الإعدادات لتخصيص التجربة
+          {/* تذكير مهم */}
+          <View className="bg-warning/10 rounded-2xl p-4 border border-warning gap-2">
+            <Text className="font-bold text-warning">⚠️ ملاحظة مهمة:</Text>
+            <Text className="text-sm text-foreground">
+              يجب تفعيل الخدمة من إعدادات النظام لكي تعمل بشكل صحيح. هذا إجراء أمني من أندرويد.
             </Text>
           </View>
         </View>

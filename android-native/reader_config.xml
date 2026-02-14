@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    ملف إعدادات خدمة القارئ السعودي (Saudi Screen Reader Config)
+    
+    هذا الملف هو المفتاح الذي يجعل التطبيق يظهر في قائمة Accessibility Services
+    يجب وضعه في: android/app/src/main/res/xml/reader_config.xml
+-->
+<accessibility-service
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/accessibility_service_description"
+    android:accessibilityEventTypes="typeAllMask"
+    android:accessibilityFeedbackType="feedbackSpoken"
+    android:accessibilityFlags="flagDefault|flagRetrieveInteractiveWindows"
+    android:canRetrieveWindowContent="true"
+    android:notificationTimeout="100"
+    android:settingsActivity="com.screenreader.MainActivity" />
+
+<!--
+    شرح الخصائص الحرجة:
+    
+    ✅ android:canRetrieveWindowContent="true"
+       - هذه الخاصية هي الأهم!
+       - تسمح للتطبيق بقراءة محتوى نوافذ أي تطبيق/لعبة
+       - بدونها، التطبيق لن يظهر في قائمة الوصول
+    
+    ✅ android:accessibilityEventTypes="typeAllMask"
+       - تلقي جميع أنواع الأحداث (تغيير النص، التركيز، إلخ)
+    
+    ✅ android:accessibilityFeedbackType="feedbackSpoken"
+       - نوع التغذية الراجعة: نطق صوتي
+    
+    ✅ android:accessibilityFlags="flagDefault|flagRetrieveInteractiveWindows"
+       - السماح بالوصول التفاعلي إلى محتوى النافذة
+    
+    ✅ android:notificationTimeout="100"
+       - سرعة الاستجابة: 100 ميلي ثانية (Low Latency)
+-->

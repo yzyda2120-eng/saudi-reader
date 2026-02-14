@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ملف AndroidManifest.xml الكامل - قارئ الشاشة السعودي
+  Complete AndroidManifest.xml - Saudi Screen Reader
+  
+  هذا الملف يحتوي على جميع التصريحات والخدمات المطلوبة
+  لتشغيل تطبيق قارئ الشاشة بشكل صحيح
+  
+  ملاحظة: هذا ملف مرجعي - يجب دمج محتوياته في app/src/main/AndroidManifest.xml الفعلي
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.screenreader">
+
+    <!-- ============================================
+         التصريحات (Permissions)
+         ============================================ -->
+
+    <!-- تصريح الوصول للخدمات المساعدة -->
+    <uses-permission android:name="android.permission.BIND_ACCESSIBILITY_SERVICE" />
+
+    <!-- تصريح قراءة محتوى الشاشة -->
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+
+    <!-- تصريح الوصول للإشعارات -->
+    <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
+
+    <!-- تصريح الوصول للإنترنت (إذا لزم الأمر) -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- تصريح الوصول لحالة الهاتف -->
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+
+    <!-- تصريح الوصول للملفات -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+
+    <!-- ============================================
+         التطبيق (Application)
+         ============================================ -->
+    <application
+        android:allowBackup="true"
+        android:debuggable="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.ScreenReader">
+
+        <!-- ============================================
+             النشاطات (Activities)
+             ============================================ -->
+
+        <!-- النشاط الرئيسي -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:theme="@style/Theme.ScreenReader">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- ============================================
+             الخدمات (Services)
+             ============================================ -->
+
+        <!-- خدمة الوصول الرئيسية -->
+        <service
+            android:name=".accessibility.MyAccessibilityService"
+            android:enabled="true"
+            android:exported="true"
+            android:label="@string/accessibility_service_name"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+
+            <!-- فلتر النية (Intent Filter) -->
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+
+            <!-- ملف الإعدادات -->
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/accessibility_service_config" />
+        </service>
+
+        <!-- ============================================
+             الأنشطة الأخرى (Other Activities)
+             ============================================ -->
+
+        <!-- نشاط الإعدادات (اختياري) -->
+        <activity
+            android:name=".SettingsActivity"
+            android:exported="false"
+            android:label="@string/settings_title" />
+
+    </application>
+
+</manifest>
+
+<!--
+  ملاحظات مهمة:
+  
+  1. تأكد من استبدال "com.screenreader" بـ package name الفعلي للتطبيق
+  
+  2. تأكد من وجود الملفات التالية:
+     - res/xml/accessibility_service_config.xml
+     - res/values/strings.xml (يحتوي على accessibility_service_name و accessibility_service_description)
+     - res/values/styles.xml
+  
+  3. الملفات المطلوبة في java/:
+     - .accessibility.MyAccessibilityService (الخدمة الرئيسية)
+     - .MainActivity (النشاط الرئيسي)
+     - .SettingsActivity (نشاط الإعدادات - اختياري)
+  
+  4. تأكد من أن جميع التصريحات موجودة وصحيحة
+  
+  5. تأكد من أن الخدمة مسجلة بشكل صحيح مع intent-filter
+  
+  6. تأكد من أن ملف accessibility_service_config.xml موجود وصحيح
+-->

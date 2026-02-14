@@ -7,7 +7,16 @@
 - [x] إنشاء نظام الألوان والموضوع (Theme System)
 - [x] إنشاء مكونات واجهة المستخدم الأساسية
 
-## المرحلة 2: وظيفة الالتقاط الحي (Real-time Capture)
+## المرحلة 2: Accessibility Service وتعريفه في النظام
+- [x] إنشاء كلاس ScreenReaderAccessibilityService يمتد من AccessibilityService
+- [x] إنشاء ملف accessibility_service_config.xml في res/xml
+- [x] تسجيل الخدمة في AndroidManifest.xml (موثق في INTEGRATION_GUIDE.md)
+- [x] إضافة تصريح android.permission.BIND_ACCESSIBILITY_SERVICE
+- [x] ربط الخدمة بمحرك OCR والنطق
+- [x] إنشاء شاشة طلب تفعيل الخدمة (موثق في INTEGRATION_GUIDE.md)
+- [x] التحقق من حالة تفعيل الخدمة
+
+## المرحلة 3: وظيفة الالتقاط الحي (Real-time Capture)
 - [ ] دمج MediaProjection API
 - [ ] تطوير خدمة الالتقاط الحي (Capture Service)
 - [ ] معالجة الإطارات المستخرجة

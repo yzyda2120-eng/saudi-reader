@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    ملف إعدادات خدمة الوصول (Accessibility Service Configuration)
+    
+    هذا الملف يخبر نظام أندرويد عن قدرات خدمة قارئ الشاشة
+    ويحدد ما يمكنها الوصول إليه والأحداث التي تهتم بها
+-->
+<accessibility-service
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/accessibility_service_description"
+    android:accessibilityEventTypes="typeAllMask"
+    android:accessibilityFeedbackType="feedbackSpoken"
+    android:accessibilityFlags="flagDefault|flagRetrieveInteractiveWindows"
+    android:canRetrieveWindowContent="true"
+    android:notificationTimeout="100"
+    android:settingsActivity="com.screenreader.MainActivity" />
+
+<!--
+    شرح الخصائص:
+    
+    android:description
+    - وصف الخدمة الذي يظهر في إعدادات الوصول
+    
+    android:accessibilityEventTypes="typeAllMask"
+    - تلقي جميع أنواع الأحداث (تغيير النص، التركيز، إلخ)
+    
+    android:accessibilityFeedbackType="feedbackSpoken"
+    - نوع التغذية الراجعة (نطق صوتي)
+    
+    android:accessibilityFlags="flagDefault|flagRetrieveInteractiveWindows"
+    - السماح بالوصول إلى محتوى النافذة بشكل تفاعلي
+    
+    android:canRetrieveWindowContent="true"
+    - السماح باسترجاع محتوى النافذة (مهم جداً لقراءة الشاشة)
+    
+    android:notificationTimeout="100"
+    - المدة الزمنية بالميلي ثانية قبل إرسال إشعار جديد
+    
+    android:settingsActivity
+    - النشاط الذي يفتح عند النقر على "الإعدادات" في قائمة الوصول
+-->

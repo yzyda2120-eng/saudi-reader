@@ -64,7 +64,14 @@ const config: ExpoConfig = {
     edgeToEdgeEnabled: true,
     predictiveBackGestureEnabled: false,
     package: env.androidPackage,
-    permissions: ["POST_NOTIFICATIONS"],
+    permissions: [
+      "POST_NOTIFICATIONS",
+      "FOREGROUND_SERVICE",
+      "SYSTEM_ALERT_WINDOW",
+      "QUERY_ALL_PACKAGES",
+      "CAPTURE_AUDIO_OUTPUT",
+      "RECORD_AUDIO"
+    ],
     intentFilters: [
       {
         action: "VIEW",
@@ -116,7 +123,10 @@ const config: ExpoConfig = {
       {
         android: {
           buildArchs: ["armeabi-v7a", "arm64-v8a"],
-          minSdkVersion: 24,
+          minSdkVersion: 29,
+          extraMavenRepos: [
+            "https://maven.google.com"
+          ],
         },
       },
     ],

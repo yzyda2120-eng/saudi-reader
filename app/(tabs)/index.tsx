@@ -1,9 +1,9 @@
 import { ScrollView, Text, View, Pressable, Alert } from "react-native";
 import { ScreenContainer } from "@/components/screen-container";
 import { useColors } from "@/hooks/use-colors";
-import * as Linking from "expo-linking";
 import * as Haptics from "expo-haptics";
 import { useEffect, useState } from "react";
+import { openAccessibilitySettings, isReaderServiceEnabled } from "@/lib/native/AccessibilitySettingsModule";
 
 /**
  * الشاشة الرئيسية - القارئ السعودي
@@ -19,27 +19,30 @@ export default function HomeScreen() {
   }, []);
 
   const checkServiceStatus = async () => {
-    // سيتم تحديثه لاحقاً مع الربط الفعلي للخدمة
-    setIsServiceEnabled(false);
+    try {
+      const enabled = await isReaderServiceEnabled();
+      setIsServiceEnabled(enabled);
+      console.log("📋 حالة الخدمة:", enabled ? "مفعلة ✅" : "معطلة ❌");
+    } catch (error) {
+      console.error("❌ خطأ في التحقق من حالة الخدمة:", error);
+      setIsServiceEnabled(false);
+    }
   };
 
   const handleEnableReader = async () => {
     await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
 
     try {
-      // فتح صفحة إعدادات الوصول مباشرة
-      const url = "android-app://com.android.settings/accessibility";
-      await Linking.openURL(url);
+      console.log("🚀 جاري فتح إعدادات الوصول...");
+      // استخدام Native Module لفتح الإعدادات بشكل صحيح
+      await openAccessibilitySettings();
+      console.log("✅ تم فتح إعدادات الوصول بنجاح");
     } catch (error) {
-      // إذا فشل الرابط المباشر، حاول الطريقة البديلة
-      try {
-        await Linking.openURL("android-app://com.android.settings");
-      } catch (e) {
-        Alert.alert(
-          "خطأ",
-          "لم نتمكن من فتح الإعدادات. يرجى الانتقال يدوياً إلى:\nالإعدادات → إمكانية الوصول → القارئ السعودي"
-        );
-      }
+      console.error("❌ خطأ في فتح الإعدادات:", error);
+      Alert.alert(
+        "خطأ",
+        "لم نتمكن من فتح الإعدادات. يرجى الانتقال يدوياً إلى:\nالإعدادات → إمكانية الوصول → القارئ السعودي"
+      );
     }
   };
 

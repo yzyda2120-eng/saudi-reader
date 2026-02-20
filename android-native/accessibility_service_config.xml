@@ -10,8 +10,10 @@
     android:description="@string/accessibility_service_description"
     android:accessibilityEventTypes="typeAllMask"
     android:accessibilityFeedbackType="feedbackSpoken"
-    android:accessibilityFlags="flagDefault|flagRetrieveInteractiveWindows"
+    android:accessibilityFlags="flagDefault|flagRetrieveInteractiveWindows|flagRequestEnhancedWebAccessibility|flagReportViewIds|flagRequestFilterKeyEvents"
     android:canRetrieveWindowContent="true"
+    android:canRequestFilterKeyEvents="true"
+    android:canRequestEnhancedWebAccessibility="true"
     android:notificationTimeout="100"
     android:settingsActivity="com.screenreader.MainActivity" />
 
@@ -27,10 +29,12 @@
     android:accessibilityFeedbackType="feedbackSpoken"
     - نوع التغذية الراجعة (نطق صوتي)
     
-    android:accessibilityFlags="flagDefault|flagRetrieveInteractiveWindows"
+    android:accessibilityFlags="flagDefault|flagRetrieveInteractiveWindows|flagRequestEnhancedWebAccessibility|flagReportViewIds|flagRequestFilterKeyEvents"
     - السماح بالوصول إلى محتوى النافذة بشكل تفاعلي
     
     android:canRetrieveWindowContent="true"
+    android:canRequestFilterKeyEvents="true"
+    android:canRequestEnhancedWebAccessibility="true"
     - السماح باسترجاع محتوى النافذة (مهم جداً لقراءة الشاشة)
     
     android:notificationTimeout="100"

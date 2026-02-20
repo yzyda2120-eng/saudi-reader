@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">القارئ السعودي</string>
+    <string name="accessibility_service_name">القارئ السعودي الإصدار 8</string>
+    <string name="accessibility_service_description">قارئ شاشة سعودي متطور يدعم الألعاب والتطبيقات مع وصف درامي وإيماءات مخصصة للمكفوفين.</string>
+    <string name="settings_title">إعدادات القارئ السعودي</string>
+</resources>
